@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "customer360-agent-platform"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "croniter>=6,<7",
+    "fastapi>=0.116,<1",
+    "markdown-it-py>=4,<5",
+    "mysql-connector-python>=9.4,<10",
+    "pydantic>=2.11,<3",
+    "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+worker = [
+    "dingtalk-stream>=0.24.3,<0.25",
+    "websockets>=15,<18",
+    "Pillow>=13.0.0,<14",
+    "openpyxl>=3.1,<4",
+    "python-docx>=1.2,<2",
+    "pypdf>=6.17,<7",
+]
+
+[project.scripts]
+customer360-api = "customer360.intelligence_service.__main__:main"
+customer360-worker = "customer360.dingtalk_agent.__main__:main"
+customer360-tasks = "customer360.dingtalk_agent.automation_worker:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["customer360", "customer360.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"customer360.intelligence_service" = ["migrations/*.sql"]

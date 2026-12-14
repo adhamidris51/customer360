@@ -1,0 +1,9 @@
+{
+  "name": "customer360-tools",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@openai/codex": "0.177.4",
+    "dingtalk-workspace-cli": "1.0.61"
+  }
+}

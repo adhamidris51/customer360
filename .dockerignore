@@ -1,0 +1,10 @@
+**
+!pyproject.toml
+!customer360/
+!customer360/**/*.py
+!customer360/intelligence_service/migrations/*.sql
+!requirements/
+!requirements/api.txt
+!requirements/worker.txt
+!requirements/package.json
+!requirements/package-lock.json
